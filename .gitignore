@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.zip
+original_cards/
+masked_cards/
+private_mapping.csv
+kaggle.json
+.env
