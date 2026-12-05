@@ -17,9 +17,9 @@ publishers. It will be publicly available after publication, as masked
 copies or links to the source pages, together with the metadata file.
 
 ## How to run
-1. Install the packages: `pip install -r requirements.txt`
-2. Open the notebook(s) in `notebooks/` on Kaggle (GPU: T4) or Jupyter.
-3. Run the cells in order: masking, then scoring, then evaluation.
+1. `pip install -r requirements.txt`
+2. Open `notebooks/fake-news-dataset-train-model.ipynb` on Kaggle (GPU: T4) or Jupyter.
+3. Run the cells in order.
 
 Scoring was run on one NVIDIA Tesla T4 GPU (Kaggle).
 
