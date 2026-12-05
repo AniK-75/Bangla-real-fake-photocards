@@ -17,11 +17,9 @@ publishers. It will be publicly available after publication, as masked
 copies or links to the source pages, together with the metadata file.
 
 ## How to run
-1. `pip install -r requirements.txt`
-2. `python src/01_clean_and_rename.py`
-3. `python src/02_mask_cards.py`
-4. `python src/03_score_qwen3vl.py`
-5. `python src/04_evaluate.py`
+1. Install the packages: `pip install -r requirements.txt`
+2. Open the notebook(s) in `notebooks/` on Kaggle (GPU: T4) or Jupyter.
+3. Run the cells in order: masking, then scoring, then evaluation.
 
 Scoring was run on one NVIDIA Tesla T4 GPU (Kaggle).
 
