@@ -13,6 +13,7 @@ metadata file and the scripts. The original images will not be redistributed.
 | File | Description |
 |---|---|
 | `metadata.csv` | One row per card: neutral identifier, label, OCR text of the kept headline, masking mode |
+| `qwen_scores_full.csv` | Zero-shot Qwen3-VL-4B-Instruct score for each scored card: s = z_FAKE − z_REAL (higher means the model prefers FAKE) |
 
 ## Dataset summary
 | Item | Value |
@@ -24,14 +25,23 @@ metadata file and the scripts. The original images will not be redistributed.
 | Fake / real | 2,479 / 2,519 |
 | Masking mode: strict / relaxed / relaxed short | 4,893 / 95 / 10 |
 
-## Metadata fields
+## Metadata fields (`metadata.csv`)
 - `id`: neutral identifier (`pc_00001`, `pc_00002`, ...). Cards were shuffled
   with a fixed seed (42) and renamed, so no file name reveals a label.
+- `filename`: file name of the card image (neutral, same as `id`).
+- `masked_filename`: file name of the masked card image.
 - `label`: `fake` or `real`.
-- `ocr_text`: OCR text of the headline kept after masking.
+- `clean_text`: OCR text of the headline kept after masking.
 - `mask_mode`: `strict`, `relaxed` or `relaxed_short`.
 
-(Use the real column names from your `metadata.csv`.)
+The original file names are not included, because they can show which
+outlet a card came from.
+
+## Scores (`qwen_scores_full.csv`)
+- `id`: neutral identifier, same as in `metadata.csv`.
+- `label`: `fake` or `real`.
+- `fake_score`: s = z_FAKE − z_REAL from Qwen3-VL-4B-Instruct (higher means
+  the model prefers FAKE). It is not a probability.
 
 ## How the data was collected
 - Source: public Facebook pages.
